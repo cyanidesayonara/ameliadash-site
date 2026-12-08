@@ -1,0 +1,5 @@
+# DEMO ONLY: this copy of the site is hidden from search engines.
+# Delete this file (and the <meta name="robots"> tag in every page)
+# when this becomes the real ameliadash.com.
+User-agent: *
+Disallow: /

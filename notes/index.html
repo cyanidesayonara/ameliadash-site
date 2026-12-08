@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- DEMO ONLY: remove this robots tag (and /robots.txt) when this becomes the real ameliadash.com. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <!-- DEMO ONLY: delete this whole page (and its "Notes" menu item in assets/js/site.js) before the real launch. -->
+  <title>Notes | Amelia Dash</title>
+  <meta name="description" content="Notes about this demo copy of ameliadash.com." />
+  <link rel="icon" href="/assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat&family=Inter:wght@600&display=swap" />
+  <link rel="preload" href="/assets/fonts/uncut-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <script src="/assets/js/site.js"></script>
+</head>
+<body>
+  <site-header></site-header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Notes on this new version of your site</h1>
+        <p>What this is, how you'd update it, what's changed from Framer and how to make it the real ameliadash.com.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="prose container">
+        <div class="callout callout--butter" data-reveal>
+          <p>This is a demo copy. It's hidden from Google, and this Notes page will be deleted before the site goes live for real.</p>
+        </div>
+
+        <h2>What this is</h2>
+        <p>It's a rebuild of ameliadash.com that doesn't need Framer. Same pages, same words, same look, but now it's a set of plain files that you own.</p>
+        <p>That means two things:</p>
+        <ul>
+          <li><strong>It's free to host.</strong> Cloudflare Pages runs it at no cost, so there's no monthly Framer bill.</li>
+          <li><strong>You update it by asking.</strong> You don't open an editor and drag boxes around. You tell your own Claude what you want changed, in normal words, and it makes the change.</li>
+        </ul>
+
+        <h2>How editing will work</h2>
+        <p>Once it's set up, making a change looks like this:</p>
+        <ol>
+          <li>Open Claude Code on claude.ai and connect it to your GitHub repository (the online folder where the site's files live). You only do this once.</li>
+          <li>Describe the change you want.</li>
+          <li>Claude edits the files and saves the change.</li>
+          <li>The site updates by itself in about a minute.</li>
+        </ol>
+        <p>Some examples of things you could ask:</p>
+        <div class="card" data-reveal>
+          <ul>
+            <li>"Change my phone number on the contact page to +34 600 000 000."</li>
+            <li>"Add a new project called <em>Pricing page relaunch</em>. Here's the text and a picture."</li>
+            <li>"Swap the photo in the About section for the one I've attached."</li>
+            <li>"Update my resume link to this new Google Drive file."</li>
+            <li>"Fix the typo in the second paragraph of the M-Files case study."</li>
+          </ul>
+        </div>
+        <p>If you don't like a change, just ask Claude to undo it. Every earlier version is kept.</p>
+
+        <h2>What's different from the Framer version</h2>
+        <ul>
+          <li><strong>LinkedIn:</strong> the LinkedIn feed widget is now a simple "Follow me on LinkedIn" button.</li>
+          <li><strong>Testimonials:</strong> the slider is gone. The home page shows just Sandra Bineau's quote.</li>
+          <li><strong>Animations are simpler.</strong> The rotating hero photo, the spinning "Hire me" badge, the stacking project cards and the gentle fade-ins as you scroll are all still here. Some of the smaller Framer effects aren't.</li>
+          <li><strong>Email:</strong> the contact page still shows ameliadash@yahoo.com.au. It can switch to amelia@ameliadash.com whenever you like. Just ask.</li>
+        </ul>
+
+        <h2>What's where</h2>
+        <p>You won't need to touch any of this yourself, but in case you're curious:</p>
+        <div class="table-scroll">
+          <table>
+            <tr><th>File or folder</th><th>What it is</th></tr>
+            <tr><td>index.html</td><td>The home page</td></tr>
+            <tr><td>projects/</td><td>The projects page, plus one folder per case study</td></tr>
+            <tr><td>off-the-clock/</td><td>The Off the clock page</td></tr>
+            <tr><td>contact/</td><td>The contact page, with your phone, email and LinkedIn</td></tr>
+            <tr><td>assets/js/site.js</td><td>The menu, footer, resume link and LinkedIn link. Change them here once and every page updates.</td></tr>
+            <tr><td>assets/css/main.css</td><td>All the colours, fonts and layout</td></tr>
+            <tr><td>assets/img/</td><td>Photos and project images</td></tr>
+            <tr><td>assets/icons/</td><td>The hand-drawn icons and doodles</td></tr>
+            <tr><td>CLAUDE.md</td><td>Instructions that explain the site to Claude, so it knows where everything is</td></tr>
+          </table>
+        </div>
+
+        <h2>Steps to go live for real</h2>
+        <ol>
+          <li>Create your own GitHub account (free).</li>
+          <li>Move this repository to your account, or recreate it there.</li>
+          <li>Connect it to Cloudflare Pages on your own Cloudflare account (also free).</li>
+          <li>Remove the demo bits: the "hide from Google" tag, the robots.txt file and this Notes page. (Claude can do this in one go.)</li>
+          <li>In Cloudflare, add ameliadash.com and www.ameliadash.com as custom domains.</li>
+          <li>At Namecheap, update <strong>only</strong> the website DNS records. Leave the Google Workspace email records (MX and TXT) exactly as they are, so your email keeps working.</li>
+          <li>Check that everything works: every page, the menu, your email.</li>
+          <li>Then cancel the Framer plan.</li>
+        </ol>
+
+        <h2>Costs</h2>
+        <div class="callout" data-reveal>
+          <p>GitHub and Cloudflare Pages are free for a site like this. You'd only keep paying for the domain at Namecheap and for Google Workspace (your email).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <site-footer></site-footer>
+</body>
+</html>

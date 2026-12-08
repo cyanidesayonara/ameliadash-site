@@ -1,0 +1,6 @@
+_raw/
+.DS_Store
+Thumbs.db
+assets/img/favicon.webp
+assets/img/og-image.webp
+.claude/
