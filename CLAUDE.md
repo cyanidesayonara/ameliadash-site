@@ -33,6 +33,10 @@ ameliadash.com, remove all of the following:
 - The Notes page: delete the `notes/` folder and the `Notes` item in `SITE.nav` in
   `assets/js/site.js`.
 
+- `.github/workflows/pages.yml`, which publishes this demo to GitHub Pages (it adds the
+  repo name in front of every root-relative path at deploy time; the files themselves
+  stay unchanged). Also turn off GitHub Pages in the repo settings.
+
 Afterwards, search the repo for `DEMO ONLY` to make sure nothing is left.
 
 ## Shared pieces (edit once, every page updates)

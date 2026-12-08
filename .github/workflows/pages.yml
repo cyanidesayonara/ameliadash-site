@@ -1,0 +1,48 @@
+# DEMO ONLY: publishes the site to GitHub Pages at https://<user>.github.io/<repo>/.
+# GitHub Pages serves this repo under /<repo>/, so the site's root-relative paths
+# ("/assets/...", "/projects/...") are prefixed with that folder at deploy time.
+# The files in the repo are not changed. Delete this file when moving to Cloudflare Pages.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy site and prefix paths with /${{ github.event.repository.name }}
+        env:
+          BASE: /${{ github.event.repository.name }}
+        run: |
+          mkdir _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' ./ _site/
+          cd _site
+          find . -name '*.html' -o -name '*.js' | xargs sed -i -E \
+            -e "s#(href|src)=\"/#\1=\"$BASE/#g" \
+            -e "s#href: \"/#href: \"$BASE/#g" \
+            -e "s#=== \"/\"#=== \"$BASE/\"#g"
+          find . -name '*.css' | xargs sed -i -E "s#url\((['\"]?)/#url(\1$BASE/#g"
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
